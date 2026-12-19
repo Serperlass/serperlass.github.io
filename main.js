@@ -17,7 +17,7 @@
     if (seen) { splash.remove(); setTimeout(() => document.dispatchEvent(new Event("sp:entrada")), 300); return; }
     const video = $("[data-splash-video]", splash);
     const flash = $("[data-splash-flash]");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = false; // Windows trae "reducir movimiento" activado: no se apaga la bienvenida
     const NEAR_AT = 5.6;   // el colibrí se acerca: los textos se retiran
     const FLASH_AT = 7.5;  // el destello del colibrí: entrada a la web
     let done = false, raf = 0;
@@ -333,7 +333,7 @@
 
   // Textos e imágenes que se completan de izquierda a derecha cada vez que entran en pantalla
   function initWipe() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return;
     const TEXT = ["main .kicker", "main h2", "main h3", "main .lead", "main .hero-title", "main .hero-sub", "main .pill",
       "main .section-head p", "main .card p", "main .therapy-body p", "main .therapy-body small", "main .therapy-mini p", "main .therapy-more-title",
       "main .ev-tagline", "main .ev-text", "main .ev-meta li", "main .ev-date", "main .about-card p", "main .step p", "main .faq summary",
@@ -379,7 +379,6 @@
 
   // Recorrido automático al entrar: baja suave y se cancela al tocar
   function initAutoScroll() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const hint = document.createElement("div");
     hint.className = "auto-hint";
     hint.setAttribute("role", "status");

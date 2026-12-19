@@ -381,7 +381,6 @@ html:not(.is-ready) [data-reveal] { opacity: 1; transform: none; filter: none; }
    ============================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .splash { animation: splashSafety .01s 5s forwards; }
   .splash-clip, .splash-front, .splash-giant, .splash-cards { display: none; }
   .splash-top { transform: none; filter: none; opacity: 1; }
 }
@@ -722,7 +721,7 @@ html.no-splash .splash { display: none !important; }
   .splash-ther li { font-size: 15px; padding: 0 9px; }
   .splash-name { font-size: 50px; }
 }
-@media (prefers-reduced-motion: reduce) { .splash-bg { display: none; } .splash { background: radial-gradient(circle at 50% 40%, #3a2650, #0d0612); } }
+
 
 /* Botón "Ser Perlass" del menú: sigue transparente, pero más luminoso sobre la portada */
 .nav .brand { transition: background .5s ease, border-color .5s ease, color .5s ease, box-shadow .5s ease; }
