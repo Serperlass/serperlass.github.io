@@ -1023,3 +1023,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 }
 @media (min-width: 720px) and (max-width: 1099px) { .hero-title { font-size: clamp(44px, 6.6vw, 68px) !important; } }
 .hero-title { max-width: 12ch; padding-right: .14em; overflow-wrap: normal; }
+
+/* Bienvenida en pantallas altas (celular en modo computadora, tablet vertical): sin zoom */
+@media (min-width: 641px) and (max-aspect-ratio: 5/4) {
+  .splash::before { content: ""; position: absolute; inset: -40px; background: url("assets/img/bienvenida-poster.webp") center / cover; filter: blur(28px) brightness(.45) saturate(1.2); }
+  .splash-bg { inset: auto; left: 50%; top: 52%; width: 135vw; height: auto; aspect-ratio: 1344 / 768; transform: translate(-50%, -50%); object-fit: cover;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); }
+  .splash-shade { background: linear-gradient(180deg, rgba(8,5,22,.55) 0%, rgba(8,5,22,0) 34%, rgba(8,5,22,0) 70%, rgba(8,5,22,.6) 100%); }
+}
