@@ -337,7 +337,8 @@
     const TEXT = ["main .kicker", "main h2", "main h3", "main .lead", "main .hero-title", "main .hero-sub", "main .pill",
       "main .section-head p", "main .card p", "main .therapy-body p", "main .therapy-body small", "main .therapy-mini p", "main .therapy-more-title",
       "main .ev-tagline", "main .ev-text", "main .ev-meta li", "main .ev-date", "main .about-card p", "main .step p", "main .faq summary",
-      "main .cred-year", "main .cred p", "main .chips li", "main .gift p", "main .final-card p", "main .hero-stats li", "main .space p"];
+      "main .cred-year", "main .cred p", "main .chips li", "main .gift p", "main .final-card p", "main .hero-stats li", "main .space p",
+      "main .evx-title", "main .evx-say", "main .evx-facts-title", "main .evx-sub", "main .evx-quote", "main .evx-note", "main .evx-facts li", "main .evx-index-body b", "main .evx-index-body small"];
     const IMG = ["main .window img", "main .ev-poster img", "main .hero-mini img", "main .feed-card img"];
     const els = new Set();
     TEXT.forEach(q => $$(q).forEach(e => { if (!e.closest(".splash")) { e.classList.add("wipe"); els.add(e); } }));
